@@ -1,0 +1,21 @@
+// Naya photo jodna ho: photo ko client/public/gallery/ mein rakho aur yahan ek line add karo.
+export const GALLERY = [
+  ['bike-1', 'मोटर साइकिल'],
+  ['bike-2', 'मोटर साइकिल सर्विस'],
+  ['engine-parts', 'इंजन पार्ट्स'],
+  ['filter', 'ऑयल फ़िल्टर'],
+  ['chain-sprocket', 'चेन और स्प्रोकेट'],
+  ['disc-rotor', 'डिस्क ब्रेक रोटर'],
+  ['wheel-brake', 'ब्रेक शू और पैड'],
+  ['clutch-lever', 'क्लच लीवर'],
+  ['cables', 'केबल'],
+  ['electrical', 'इलेक्ट्रिकल पार्ट्स'],
+  ['headlight', 'हेडलाइट'],
+  ['signal-light', 'इंडिकेटर'],
+  ['horns', 'हॉर्न'],
+  ['mirror', 'साइड मिरर'],
+  ['speedometer', 'स्पीडोमीटर'],
+  ['switch-wiring', 'हैंडल स्विच'],
+  ['exhaust', 'साइलेंसर'],
+  ['tyre', 'टायर'],
+].map(([file, label]) => ({ src: `/gallery/${file}.jpg`, label }));
