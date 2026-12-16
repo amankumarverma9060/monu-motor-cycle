@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import Part from '../models/Part.js';
 import { requireAdmin } from '../middleware/auth.js';
+import { checkAndAlert } from '../notify.js';
 
 const router = Router();
 router.use(requireAdmin);
@@ -13,18 +14,22 @@ const pick = (b) => ({
 router.get('/', async (_req, res) => res.json(await Part.find().sort({ category: 1, name: 1 })));
 
 router.post('/', async (req, res) => {
-  try { res.status(201).json(await Part.create(pick(req.body))); }
-  catch (e) { res.status(400).json({ message: e.code === 11000 ? 'Part already exists' : e.message }); }
+  try {
+    const p = await Part.create(pick(req.body));
+    checkAndAlert(p).catch(console.error);
+    res.status(201).json(p);
+  } catch (e) { res.status(400).json({ message: e.code === 11000 ? 'Part already exists' : e.message }); }
 });
 
 router.put('/:id', async (req, res) => {
   try {
     const p = await Part.findByIdAndUpdate(req.params.id, pick(req.body), { new: true, runValidators: true });
-    p ? res.json(p) : res.status(404).json({ message: 'Part not found' });
+    if (!p) return res.status(404).json({ message: 'Part not found' });
+    checkAndAlert(p).catch(console.error);
+    res.json(p);
   } catch (e) { res.status(400).json({ message: e.message }); }
 });
 
-// Quick +/- from the counter: { delta: -1 }
 router.patch('/:id/stock', async (req, res) => {
   const delta = Number(req.body.delta);
   if (!Number.isFinite(delta)) return res.status(400).json({ message: 'delta must be a number' });
@@ -32,6 +37,7 @@ router.patch('/:id/stock', async (req, res) => {
   if (!p) return res.status(404).json({ message: 'Part not found' });
   p.stock = Math.max(0, p.stock + delta);
   await p.save();
+  checkAndAlert(p).catch(console.error);
   res.json(p);
 });
 
