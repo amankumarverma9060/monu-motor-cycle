@@ -20,9 +20,14 @@ export default function Home() {
   return (
     <>
       <header className="top">
-        <span className="top-name">{SHOP.nameEn}</span>
+        <a className="top-name" href="#">{SHOP.nameHi} {SHOP.nameHi2}</a>
         <img className="top-logo" src="/mahadev.webp" alt="हर हर महादेव" width="64" height="64" />
-        <a className="btn btn-yellow" href={`tel:+91${SHOP.phone}`}>कॉल करें {SHOP.phone}</a>
+        <nav className="top-right" aria-label="Main">
+          <a className="top-link" href="#services">सेवाएँ</a>
+          <a className="top-link" href="#parts">पार्ट्स</a>
+          <a className="top-link" href="#visit">संपर्क</a>
+          <a className="btn btn-yellow" href={`tel:+91${SHOP.phone}`}>कॉल करें</a>
+        </nav>
       </header>
       <main>
         <section className="hero">

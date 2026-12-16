@@ -209,3 +209,59 @@
         justify-self: stretch
     }
 }
+
+html {
+    scroll-padding-top: 5rem
+}
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 4px solid var(--yellow);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25)
+}
+
+.top-name {
+    justify-self: start;
+    color: var(--white);
+    text-decoration: none;
+    font-family: var(--display);
+    font-size: clamp(1rem, 2.6vw, 1.4rem)
+}
+
+.top-right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem
+}
+
+.top-link {
+    color: #dbe4ef;
+    text-decoration: none;
+    font-weight: 600
+}
+
+.top-link:hover {
+    color: var(--yellow)
+}
+
+.top-logo {
+    box-shadow: 0 0 0 3px rgba(243, 197, 52, .35), 0 0 18px rgba(243, 197, 52, .55)
+}
+
+@media (max-width:720px) {
+    .top-link {
+        display: none
+    }
+
+    .top-right {
+        grid-area: call;
+        justify-self: stretch
+    }
+
+    .top-right .btn {
+        flex: 1
+    }
+}
