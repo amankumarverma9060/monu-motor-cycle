@@ -47,6 +47,7 @@ export default function Home() {
           </div>
         </section>
 
+        <Banner item={BANNERS[0]} />
         <section className="wrap about">
           <img src="/shop.jpg" alt="मोनू मोटर साइकिल सर्विस सेन्टर की दुकान, सामने इंजन ऑयल की बोतलें" width="450" height="600" loading="lazy" />
           <div>
@@ -56,6 +57,8 @@ export default function Home() {
           </div>
         </section>
 
+
+        <Banner item={BANNERS[1]} />
         <section id="services" className="wrap">
           <h2>हमारी सेवाएँ</h2>
           <ul className="services">
@@ -82,6 +85,8 @@ export default function Home() {
           </ul>
         </section>
 
+
+        <Banner item={BANNERS[2]} />
         <section className="wrap owner">
           <img src="/owner.jpg" alt={`${SHOP.owner}, प्रोपराइटर`} width="200" height="200" loading="lazy" />
           <div>
@@ -92,6 +97,8 @@ export default function Home() {
           </div>
         </section>
 
+
+        <Banner item={BANNERS[3]} />
         <section id="visit" className="wrap visit">
           <h2>दुकान पर आइए</h2>
           <dl>
