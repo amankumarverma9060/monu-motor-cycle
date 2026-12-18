@@ -1,0 +1,30 @@
+.banner{max-width:1080px;margin:1.5rem auto;padding:0 1.25rem}
+.banner-inner{display:flex;align-items:center;gap:1.25rem;padding:1.25rem 1.5rem;border:3px solid var(--ink);border-radius:12px;box-shadow:0 6px 0 var(--ink)}
+.banner img{flex:none;width:110px;height:110px;object-fit:contain;background:#fff;border-radius:8px;padding:.35rem}
+.banner-text{flex:1;min-width:0}
+.banner-tag{display:inline-block;margin-bottom:.4rem;padding:.1rem .6rem;border-radius:99px;font-size:.85rem;font-weight:600}
+.banner h2{margin:0 0 .3rem;color:inherit;font-size:clamp(1.3rem,3.4vw,1.9rem)}
+.banner p{margin:0}
+.banner-btn{flex:none;white-space:nowrap}
+
+.banner-navy .banner-inner{background:var(--navy);color:#fff}
+.banner-navy .banner-tag{background:var(--yellow);color:var(--ink)}
+.banner-navy .banner-btn{background:var(--yellow);color:var(--ink);border-color:var(--ink)}
+
+.banner-yellow .banner-inner{background:var(--yellow);color:var(--ink)}
+.banner-yellow .banner-tag{background:var(--ink);color:#fff}
+.banner-yellow .banner-btn{background:var(--navy);color:#fff;border-color:var(--ink)}
+
+.banner-steel .banner-inner{background:var(--steel);color:var(--ink)}
+.banner-steel .banner-tag{background:var(--navy);color:#fff}
+.banner-steel .banner-btn{background:var(--navy);color:#fff}
+
+.banner-red .banner-inner{background:#b3291b;color:#fff}
+.banner-red .banner-tag{background:#fff;color:#b3291b}
+.banner-red .banner-btn{background:var(--yellow);color:var(--ink);border-color:var(--ink)}
+
+@media (max-width:720px){
+  .banner-inner{flex-direction:column;align-items:flex-start;padding:1.1rem}
+  .banner img{width:84px;height:84px}
+  .banner-btn{align-self:stretch}
+}

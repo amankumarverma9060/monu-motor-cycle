@@ -1,3 +1,5 @@
+import Banner from '../components/Banner.jsx';
+import { BANNERS } from '../banners.js';
 import { Link } from 'react-router-dom';
 import { SHOP } from '../config.js';
 import { GALLERY } from '../gallery.js';
