@@ -3,6 +3,7 @@ import Home from './pages/Home.jsx';
 import Admin from './pages/Admin.jsx';
 import AdminBookings from './pages/AdminBookings.jsx';
 import AdminBills from './pages/AdminBills.jsx';
+import AdminReviews from './pages/AdminReviews.jsx';
 import RequireLogin from './components/RequireLogin.jsx';
 
 export default function App() {
@@ -12,6 +13,7 @@ export default function App() {
       <Route path="/admin" element={<Admin />} />
       <Route path="/admin/bookings" element={<RequireLogin><AdminBookings /></RequireLogin>} />
       <Route path="/admin/bills" element={<RequireLogin><AdminBills /></RequireLogin>} />
+      <Route path="/admin/reviews" element={<RequireLogin><AdminReviews /></RequireLogin>} />
       <Route path="*" element={<Home />} />
     </Routes>
   );

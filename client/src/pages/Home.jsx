@@ -1,3 +1,4 @@
+import ReviewsSection from '../components/ReviewsSection.jsx';
 import BookingForm from '../components/BookingForm.jsx';
 import MapSection from '../components/MapSection.jsx';
 import Banner from '../components/Banner.jsx';
@@ -31,6 +32,7 @@ export default function Home() {
           <a className="top-link" href="#parts">पार्ट्स</a>
           <a className="top-link" href="#visit">संपर्क</a>
           <a className="btn btn-yellow" href={`tel:+91${SHOP.phone}`}>कॉल करें</a>
+          <a className="top-link" href="#reviews">रिव्यू</a>
         </nav>
       </header>
       <main>
@@ -102,7 +104,9 @@ export default function Home() {
 
         <BookingForm />
         <Banner item={BANNERS[3]} />
-        <MapSection />        <section id="visit" className="wrap visit">
+        <MapSection />
+        <ReviewsSection />
+        <section id="visit" className="wrap visit">
           <h2>दुकान पर आइए</h2>
           <dl>
             <dt>मालिक</dt><dd>{SHOP.owner}</dd>
