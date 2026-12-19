@@ -100,8 +100,9 @@ export default function Home() {
         </section>
 
 
+        <BookingForm />
         <Banner item={BANNERS[3]} />
-        <section id="visit" className="wrap visit">
+        <MapSection />        <section id="visit" className="wrap visit">
           <h2>दुकान पर आइए</h2>
           <dl>
             <dt>मालिक</dt><dd>{SHOP.owner}</dd>
