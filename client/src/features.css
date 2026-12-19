@@ -1,0 +1,39 @@
+/* owner menu */
+.admin-nav{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem}
+.admin-nav a{padding:.45rem 1rem;border:2px solid var(--navy);border-radius:99px;text-decoration:none;font-weight:600;color:var(--navy)}
+.admin-nav a.active{background:var(--navy);color:#fff}
+
+/* booking form */
+.book{max-width:760px}
+.book>p{margin:0 0 1rem}
+.book-form{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem;background:var(--white);border:2px solid var(--navy);border-radius:10px;padding:1.25rem}
+.book-form .full{grid-column:1/-1}
+textarea{font:inherit;padding:.55rem .7rem;border:1.5px solid var(--steel-d);border-radius:6px;min-height:80px;resize:vertical;background:var(--white);color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok{background:#e6f3ec;border:2px solid var(--ok);color:var(--ok);padding:.8rem 1rem;border-radius:8px;font-weight:600}
+.btn:disabled{opacity:.6;cursor:wait}
+@media (max-width:720px){.book-form{grid-template-columns:1fr}}
+
+/* map */
+.map-addr{margin:0 0 1rem;font-weight:600}
+.map-frame{border:4px solid var(--steel-d);border-radius:10px;overflow:hidden;box-shadow:0 6px 0 var(--steel-d)}
+.map-frame iframe{display:block;width:100%;height:340px;border:0}
+.map-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem}
+
+/* bills */
+.bill-form{width:100%;margin-bottom:1.5rem}
+.add-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.add-row>select,.add-row>input:not(.narrow){flex:1;min-width:180px}
+.narrow{width:92px}
+.bills-title{margin:1rem 0 .75rem;font-size:1.4rem}
+.bill-sheet{width:min(560px,100%);max-height:92vh;overflow:auto}
+.bill-sheet h2{margin:0}
+.bill-meta{margin:0;color:var(--steel-d)}
+.bill-sheet table{width:100%}
+.bill-sheet th,.bill-sheet td{padding:.4rem .5rem}
+@media print{
+  body *{visibility:hidden}
+  .bill-sheet,.bill-sheet *{visibility:visible}
+  .bill-sheet{position:absolute;left:0;top:0;width:100%;max-height:none;border:0;box-shadow:none}
+  .no-print{display:none!important}
+}

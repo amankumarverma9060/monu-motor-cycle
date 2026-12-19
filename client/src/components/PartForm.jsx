@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 export default function PartForm({ part, categories, onSave, onClose }) {
-  const [f, setF] = useState({ name: '', category: categories[0], stock: 0, reorderLevel: 5, reorderQty: 20, ...part });
+  const [f, setF] = useState({ name: '', category: categories[0], stock: 0, reorderLevel: 5, reorderQty: 20, price: 0, ...part });
   const [err, setErr] = useState('');
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const submit = async (e) => {
@@ -19,6 +19,7 @@ export default function PartForm({ part, categories, onSave, onClose }) {
           <label>Reorder at<input type="number" min="0" value={f.reorderLevel} onChange={set('reorderLevel')} required /></label>
           <label>Order qty<input type="number" min="1" value={f.reorderQty} onChange={set('reorderQty')} required /></label>
         </div>
+        <label>Selling price (₹ per piece)<input type="number" min="0" value={f.price} onChange={set('price')} /></label>
         {err && <p className="err" role="alert">{err}</p>}
         <div className="row">
           <button type="button" className="btn btn-outline" onClick={onClose}>Cancel</button>

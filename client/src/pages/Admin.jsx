@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, getToken, setToken } from '../api.js';
 import PartForm from '../components/PartForm.jsx';
+import AdminNav from '../components/AdminNav.jsx';
 
 const CATS = ['High Turnover', 'Medium Turnover', 'Low Turnover'];
 const needed = (p) => p.reorderQty;
@@ -76,18 +77,19 @@ export default function Admin() {
   return (
     <main className="admin wrap">
       <header className="admin-head">
-        <h1>Inventory</h1>
+        <h1>Owner panel</h1>
         <div>
           <Link to="/">Website</Link>
           <button className="link" onClick={() => { setToken(null); setAuthed(false); }}>Logout</button>
         </div>
       </header>
+      <AdminNav />
 
       {error && <p className="err" role="alert">{error}</p>}
 
       <section className={`alert ${low.length ? 'alert-on' : ''}`}>
         <div>
-          <strong>{low.length ? `${low.length} parts need reorder` : 'All parts are in stock'}</strong>
+          <strong>{low.length ? `${low.length} part(s) need reorder` : 'All parts are in stock'}</strong>
           <label className="inline">Supplier WhatsApp
             <input value={supplier} onChange={(e) => setSupplier(e.target.value)} placeholder="91XXXXXXXXXX" inputMode="numeric" />
           </label>
@@ -106,7 +108,7 @@ export default function Admin() {
 
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Part</th><th>Category</th><th>Stock</th><th>Reorder at</th><th>Status</th><th>Order qty</th><th></th></tr></thead>
+          <thead><tr><th>Part</th><th>Category</th><th>Stock</th><th>Reorder at</th><th>Status</th><th>Order qty</th><th>Price</th><th></th></tr></thead>
           <tbody>
             {shown.map((p) => (
               <tr key={p._id} className={p.status === 'REORDER NOW' ? 'row-low' : ''}>
@@ -120,6 +122,7 @@ export default function Admin() {
                 <td data-l="Reorder at">{p.reorderLevel}</td>
                 <td data-l="Status"><span className={`tag ${p.status === 'OK' ? 'ok' : 'bad'}`}>{p.status}</span></td>
                 <td data-l="Order qty">{p.status === 'OK' ? '—' : needed(p)}</td>
+                <td data-l="Price">{p.price ? `₹${p.price}` : '—'}</td>
                 <td className="acts">
                   {p.status !== 'OK' && <a href={wa(message(p), num)} target="_blank" rel="noreferrer">WhatsApp</a>}
                   <button className="link" onClick={() => setEditing(p)}>Edit</button>
@@ -127,7 +130,7 @@ export default function Admin() {
                 </td>
               </tr>
             ))}
-            {!shown.length && <tr><td colSpan="7" className="empty">No parts match. Clear the filters or add a new part.</td></tr>}
+            {!shown.length && <tr><td colSpan="8" className="empty">No parts match. Clear the filters or add a new part.</td></tr>}
           </tbody>
         </table>
       </div>

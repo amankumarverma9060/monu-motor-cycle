@@ -1,3 +1,5 @@
+import BookingForm from '../components/BookingForm.jsx';
+import MapSection from '../components/MapSection.jsx';
 import Banner from '../components/Banner.jsx';
 import { BANNERS } from '../banners.js';
 import { Link } from 'react-router-dom';
