@@ -1,33 +1,59 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../api.js';
+import { SHOP } from '../config.js';
+import { useCustomer } from '../customer.js';
+import CustomerLogin from './CustomerLogin.jsx';
 import '../features.css';
 
 const SERVICES = ['बाइक सर्विसिंग', 'बाइक धुलाई', 'इंजन ऑयल बदलवाना', 'ब्रेक का काम', 'चेन / स्प्रोकेट', 'बैटरी / लाइट', 'क्लच / केबल', 'कुछ और'];
 const EMPTY = { name: '', phone: '', bike: '', service: SERVICES[0], date: '', notes: '', website: '' };
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const LAST = 'monu_last_booking';
+
+function remembered() {
+  try { return JSON.parse(localStorage.getItem(LAST)) || {}; } catch { return {}; }
+}
 
 export default function BookingForm() {
-  const [f, setF] = useState(EMPTY);
-  const [st, setSt] = useState({ busy: false, ok: false, err: '' });
+  const customer = useCustomer();
+  const [f, setF] = useState(() => ({ ...EMPTY, ...remembered() }));
+  const [st, setSt] = useState({ busy: false, done: null, err: '' });
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+
+  useEffect(() => {
+    if (customer && customer.name) setF((x) => (x.name ? x : { ...x, name: customer.name }));
+  }, [customer]);
 
   const submit = async (e) => {
     e.preventDefault();
-    setSt({ busy: true, ok: false, err: '' });
+    setSt({ busy: true, done: null, err: '' });
     try {
-      await api('/bookings', { method: 'POST', body: f });
-      setF(EMPTY);
-      setSt({ busy: false, ok: true, err: '' });
+      const r = await api('/bookings', { method: 'POST', body: f, as: 'customer' });
+      localStorage.setItem(LAST, JSON.stringify({ name: f.name, phone: f.phone, bike: f.bike }));
+      setSt({ busy: false, done: { code: r.code, name: f.name, service: f.service }, err: '' });
+      setF({ ...EMPTY, name: f.name, phone: f.phone, bike: f.bike });
     } catch (x) {
-      setSt({ busy: false, ok: false, err: x.message });
+      setSt({ busy: false, done: null, err: x.message });
     }
   };
+
+  const d = st.done;
+  const confirmLink = d
+    ? `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(`नमस्ते, मेरी बुकिंग का कोड #${d.code} है। नाम: ${d.name}, काम: ${d.service}।`)}`
+    : '';
 
   return (
     <section id="book" className="wrap book">
       <h2>सर्विस बुक करें</h2>
       <p>फ़ॉर्म भरिए, हम आपको कॉल करके समय पक्का कर देंगे।</p>
-      {st.ok && <p className="ok" role="status">धन्यवाद! आपकी बुकिंग मिल गई है। हम जल्दी आपको कॉल करेंगे।</p>}
+      <CustomerLogin />
+      {d && (
+        <div className="ok" role="status">
+          <p>धन्यवाद! आपकी बुकिंग मिल गई है। बुकिंग कोड: <b>#{d.code}</b></p>
+          <p>आपका नंबर पक्का करने के लिए नीचे के बटन से WhatsApp पर एक मैसेज भेज दीजिए (मुफ़्त)।</p>
+          <a className="btn btn-yellow" href={confirmLink} target="_blank" rel="noreferrer">WhatsApp पर कन्फ़र्म करें</a>
+        </div>
+      )}
       <form className="book-form" onSubmit={submit}>
         <label>आपका नाम<input value={f.name} onChange={set('name')} maxLength="80" required autoComplete="name" /></label>
         <label>मोबाइल नंबर<input value={f.phone} onChange={set('phone')} inputMode="numeric" maxLength="14" required autoComplete="tel" placeholder="10 अंकों का नंबर" /></label>

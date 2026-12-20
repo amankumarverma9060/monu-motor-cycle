@@ -31,8 +31,9 @@ export default function Home() {
           <a className="top-link" href="#services">सेवाएँ</a>
           <a className="top-link" href="#parts">पार्ट्स</a>
           <a className="top-link" href="#visit">संपर्क</a>
-          <a className="btn btn-yellow" href={`tel:+91${SHOP.phone}`}>कॉल करें</a>
           <a className="top-link" href="#reviews">रिव्यू</a>
+
+          <a className="btn btn-yellow" href={`tel:+91${SHOP.phone}`}>कॉल करें</a>
         </nav>
       </header>
       <main>

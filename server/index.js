@@ -12,6 +12,7 @@ import partRoutes from './routes/parts.js';
 import bookingRoutes from './routes/bookings.js';
 import billRoutes from './routes/bills.js';
 import reviewRoutes from './routes/reviews.js';
+import customerRoutes from './routes/customers.js';
 
 for (const k of ['MONGO_URI', 'JWT_SECRET', 'ADMIN_USER', 'ADMIN_PASS']) {
   if (!process.env[k]) { console.error(`Missing ${k} in server/.env`); process.exit(1); }
@@ -28,6 +29,7 @@ app.use('/api/parts', partRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/bills', billRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/customers', customerRoutes);
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
 // Serve built React app in production

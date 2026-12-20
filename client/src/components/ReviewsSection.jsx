@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { SHOP } from '../config.js';
 import '../features.css';
 import '../reviews.css';
+import '../customer.css';
 
 export function Stars({ value }) {
   return (
@@ -26,7 +27,7 @@ export default function ReviewsSection() {
     e.preventDefault();
     setSt({ busy: true, ok: false, err: '' });
     try {
-      await api('/reviews', { method: 'POST', body: f });
+      await api('/reviews', { method: 'POST', body: f, as: 'customer' });
       setF(EMPTY);
       setSt({ busy: false, ok: true, err: '' });
     } catch (x) {
@@ -53,7 +54,7 @@ export default function ReviewsSection() {
             <li key={r._id}>
               <Stars value={r.rating} />
               {r.comment && <p>{r.comment}</p>}
-              <small>{r.name} · {new Date(r.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}</small>
+              <small>{r.name} · {new Date(r.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}{r.verified && <span className="badge-g">✔ Google से लॉगिन</span>}</small>
             </li>
           ))}
         </ul>

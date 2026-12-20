@@ -1,0 +1,11 @@
+.cust{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:0 0 1rem;padding:.8rem 1rem;background:var(--white);border:1.5px dashed var(--steel-d);border-radius:8px}
+.cust p{margin:0}
+.cust small{display:block;color:var(--steel-d)}
+.cust img{width:36px;height:36px;border-radius:50%}
+.cust .link{font-weight:600}
+.my-bookings{width:100%;margin:.4rem 0 0;padding:0;list-style:none;display:grid;gap:.4rem}
+.my-bookings li{padding:.5rem .7rem;background:var(--paper);border-radius:6px}
+.legal{max-width:760px}
+.legal h2{margin-top:1.5rem;font-size:1.4rem}
+.badge-g{display:inline-block;margin-left:.4rem;font-size:.8rem;color:var(--ok);font-weight:600}
+.ok .btn{margin-top:.5rem}
