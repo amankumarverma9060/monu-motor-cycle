@@ -143,8 +143,13 @@ export default function Home() {
         </div>
         <div className="foot-bottom">
           <span>
-            © {new Date().getFullYear()} {SHOP.nameEn}. सर्वाधिकार सुरक्षित। Aman Kumar Verma Urf Golu
+            © {new Date().getFullYear()} {SHOP.nameEn}. सर्वाधिकार सुरक्षित।
           </span>
+          <br />
+          <span style={{ fontSize: "0.85em", opacity: 0.8 }}>
+            Developed by <strong>Aman Kumar Verma Urf golu</strong>
+          </span>
+          <br />
           <Link to="/admin">Owner login</Link>
           <br />
         </div>
