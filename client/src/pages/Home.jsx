@@ -32,8 +32,8 @@ export default function Home() {
           <a className="top-link" href="#services">सेवाएँ</a>
           <a className="top-link" href="#parts">पार्ट्स</a>
           <a className="top-link" href="#visit">संपर्क</a>
-          <a className="top-link" href="#reviews">रिव्यू</a>
           <HeaderAccount />
+          <a className="top-link" href="#reviews">रिव्यू</a>
 
           <a className="btn btn-yellow" href={`tel:+91${SHOP.phone}`}>कॉल करें</a>
         </nav>
@@ -142,8 +142,11 @@ export default function Home() {
           </div>
         </div>
         <div className="foot-bottom">
-          <span>© {new Date().getFullYear()} {SHOP.nameEn}. सर्वाधिकार सुरक्षित।</span>
+          <span>
+            © {new Date().getFullYear()} {SHOP.nameEn}. सर्वाधिकार सुरक्षित। Aman Kumar Verma Urf Golu
+          </span>
           <Link to="/admin">Owner login</Link>
+          <br />
         </div>
       </footer>
     </>
