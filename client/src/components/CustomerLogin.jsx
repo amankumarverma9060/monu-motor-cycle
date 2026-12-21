@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api.js';
-import { setCustomer, useCustomer } from '../customer.js';
+import { getCustomerToken, setCustomer, useCustomer } from '../customer.js';
 import '../features.css';
 import '../customer.css';
 
@@ -26,6 +26,10 @@ export default function CustomerLogin() {
   const [err, setErr] = useState('');
   const [list, setList] = useState(null);
 
+  const loadBookings = async () => {
+    try { setList(await api('/customers/me/bookings', { as: 'customer' })); } catch (e) { setErr(e.message); }
+  };
+
   useEffect(() => {
     if (customer || !CLIENT_ID) return undefined;
     let dead = false;
@@ -46,12 +50,16 @@ export default function CustomerLogin() {
     return () => { dead = true; };
   }, [customer]);
 
+  // Header menu "मेरी बुकिंग" asks this section to open the list.
+  useEffect(() => {
+    const h = () => { if (getCustomerToken()) loadBookings(); };
+    window.addEventListener('show-bookings', h);
+    return () => window.removeEventListener('show-bookings', h);
+  }, []);
+
   if (!CLIENT_ID) return null; // Google login is off until VITE_GOOGLE_CLIENT_ID is set
 
-  const toggleBookings = async () => {
-    if (list) return setList(null);
-    try { setList(await api('/customers/me/bookings', { as: 'customer' })); } catch (e) { setErr(e.message); }
-  };
+  const toggleBookings = () => (list ? setList(null) : loadBookings());
   const logout = () => {
     if (window.google && window.google.accounts) window.google.accounts.id.disableAutoSelect();
     setCustomer(null); setList(null);
