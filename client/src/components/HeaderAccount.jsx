@@ -24,7 +24,6 @@ export default function HeaderAccount() {
         {c.picture
           ? <img src={c.picture} alt="" referrerPolicy="no-referrer" width="34" height="34" />
           : <span className="acct-dot" aria-hidden="true">{first.charAt(0).toUpperCase()}</span>}
-        <span className="acct-name">{first}</span>
       </summary>
       <div className="acct-menu">
         <p><b>{c.name}</b><small>{c.email}</small></p>

@@ -45,7 +45,7 @@ export default function CustomerLogin() {
           } catch (e) { setErr(e.message); }
         },
       });
-      window.google.accounts.id.renderButton(btn.current, { theme: 'outline', size: 'large', text: 'signin_with', locale: 'hi' });
+      window.google.accounts.id.renderButton(btn.current, { theme: 'outline', size: 'medium', shape: 'pill', text: 'signin_with', locale: 'hi' });
     }).catch(() => setErr('Google login load nahi hua. Internet check karein.'));
     return () => { dead = true; };
   }, [customer]);
@@ -73,7 +73,7 @@ export default function CustomerLogin() {
     return (
       <div className="cust">
         {customer.picture && <img src={customer.picture} alt="" referrerPolicy="no-referrer" />}
-        <div><p>नमस्ते, <b>{customer.name}</b></p><small>{customer.email}</small></div>
+        <div><p>नमस्ते, <b>{customer.name}</b></p></div>
         <button className="link" onClick={toggleBookings}>{list ? 'बुकिंग छिपाएँ' : 'मेरी बुकिंग'}</button>
         <button className="link" onClick={logout}>लॉगआउट</button>
         <button className="link danger" onClick={removeAccount}>अकाउंट हटाएँ</button>
